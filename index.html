@@ -1,516 +1,626 @@
+# index.html
+
+```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SSTV图片画廊 - BG7XTQ 接收</title>
-<meta name="description" content="SSTV SSDV 图像 图片画廊 - BG7XTQ 接收记录">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#060a0f">
-<meta property="og:title" content="SSTV 图片画廊 - BG7XTQ 接收">
-<meta property="og:description" content="SSTV SSDV 图像图片画廊 - BG7XTQ 接收记录">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E📡%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>
-      :root {
-        --bg: #060a0f;
-        --panel: #10161d;
-        --panel-alt: #161e27;
-        --ink: #dce6ee;
-        --ink-dim: #7d8b99;
-        --line: rgba(95, 210, 255, 0.14);
-        --green: #39ff9e;
-        --cyan: #5fd2ff;
-        --amber: #ffb020;
-      }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+  <title>SSTV图片画廊 - BG7XTQ 接收</title>
 
-      body {
-        font-family: "JetBrains Mono", "Segoe UI", monospace;
-        color: var(--ink);
-        line-height: 1.6;
-        padding: 24px;
-        min-height: 100vh;
-        background:
-          repeating-linear-gradient(
-            0deg,
-            rgba(95, 210, 255, 0.035) 0px,
-            rgba(95, 210, 255, 0.035) 1px,
-            transparent 1px,
-            transparent 40px
-          ),
-          repeating-linear-gradient(
-            90deg,
-            rgba(95, 210, 255, 0.035) 0px,
-            rgba(95, 210, 255, 0.035) 1px,
-            transparent 1px,
-            transparent 40px
-          ),
-          var(--bg);
-      }
+  <meta name="description" content="SSTV SSDV 图像图片画廊 - BG7XTQ 接收记录">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060a0f">
 
-      ::selection {
-        background: var(--green);
-        color: #04120a;
-      }
+  <meta property="og:title" content="SSTV 图片画廊 - BG7XTQ 接收">
+  <meta property="og:description" content="SSTV SSDV 图像图片画廊 - BG7XTQ 接收记录">
+  <meta property="og:type" content="website">
 
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-      }
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📡%3C/text%3E%3C/svg%3E">
 
-      header {
-        text-align: center;
-        margin-bottom: 32px;
-        padding: 36px 30px 28px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        position: relative;
-        overflow: hidden;
-      }
+  <style>
+    :root {
+      --bg: #060a0f;
+      --panel: #10161d;
+      --panel-alt: #161e27;
+      --ink: #dce6ee;
+      --ink-dim: #7d8b99;
+      --line: rgba(95, 210, 255, .14);
+      --green: #39ff9e;
+      --cyan: #5fd2ff;
+      --amber: #ffb020;
+    }
 
-      header::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: -40%;
-        width: 40%;
-        height: 2px;
-        background: linear-gradient(
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      color: var(--ink);
+      line-height: 1.6;
+      font-family: "JetBrains Mono", Consolas, "Segoe UI", monospace;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(95, 210, 255, .035) 0 1px,
+          transparent 1px 40px
+        ),
+        repeating-linear-gradient(
           90deg,
-          transparent,
-          var(--green),
-          transparent
-        );
-        animation: scan-sweep 3.5s linear infinite;
+          rgba(95, 210, 255, .035) 0 1px,
+          transparent 1px 40px
+        ),
+        var(--bg);
+    }
+
+    ::selection {
+      background: var(--green);
+      color: #04120a;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+
+    header {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 32px;
+      padding: 36px 30px 28px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      text-align: center;
+    }
+
+    header::after {
+      position: absolute;
+      bottom: 0;
+      left: -40%;
+      width: 40%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--green),
+        transparent
+      );
+      content: "";
+      animation: scan-sweep 3.5s linear infinite;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    h1::before {
+      color: var(--green);
+      content: "// ";
+    }
+
+    header p {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      color: var(--ink-dim);
+      font-size: .85rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    header p::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 6px var(--amber);
+      content: "";
+      animation: rec-pulse 1.6s ease-in-out infinite;
+    }
+
+    /* Folder */
+
+    .folder-section {
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+    }
+
+    .folder-title {
+      position: relative;
+      padding: 15px 44px 15px 20px;
+      border-left: 3px solid var(--green);
+      background: var(--panel-alt);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      list-style: none;
+      text-transform: uppercase;
+      transition: background .2s ease;
+    }
+
+    .folder-title::-webkit-details-marker {
+      display: none;
+    }
+
+    .folder-title::after {
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      color: var(--cyan);
+      content: "▼";
+      font-size: .8em;
+      transform: translateY(-50%);
+      transition: transform .2s ease;
+    }
+
+    details:not([open]) .folder-title {
+      border-left-color: var(--ink-dim);
+    }
+
+    details:not([open]) .folder-title::after {
+      transform: translateY(-50%) rotate(-90deg);
+    }
+
+    .folder-title:hover {
+      background: #1c2530;
+    }
+
+    .folder-title span {
+      margin-left: 10px;
+      color: var(--green);
+      font-size: .85em;
+      font-weight: 400;
+    }
+
+    /* Image list */
+
+    .images-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 8px;
+    }
+
+    .image-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: background .2s ease;
+    }
+
+    .image-item:hover {
+      background: var(--panel-alt);
+    }
+
+    .image-wrapper {
+      flex: 0 0 auto;
+      height: 1.4em;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+    }
+
+    .image-wrapper img {
+      display: block;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .image-item:hover .image-wrapper {
+      border-color: var(--green);
+      box-shadow: 0 0 8px rgba(57, 255, 158, .35);
+    }
+
+    .image-name {
+      overflow: hidden;
+      flex: 1;
+      color: var(--ink-dim);
+      font-size: .85rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .image-item:hover .image-name {
+      color: var(--ink);
+    }
+
+    /* Keyboard focus */
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    /* Loading and error */
+
+    .loading {
+      padding: 40px;
+      color: var(--ink-dim);
+      font-size: .9rem;
+      letter-spacing: .05em;
+      text-align: center;
+    }
+
+    .loading::after {
+      content: "_";
+      animation: rec-pulse 1s steps(2) infinite;
+    }
+
+    /* Image preview */
+
+    dialog {
+      width: min(94vw, 1400px);
+      max-width: none;
+      max-height: 94vh;
+      padding: 48px 16px 16px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      background: rgba(3, 6, 10, .97);
+      color: var(--ink);
+    }
+
+    dialog::backdrop {
+      background: rgba(3, 6, 10, .94);
+    }
+
+    dialog::before,
+    dialog::after {
+      position: fixed;
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--cyan);
+      content: "";
+      opacity: .8;
+      pointer-events: none;
+    }
+
+    dialog::before {
+      top: 26px;
+      left: 26px;
+      border-right: 0;
+      border-bottom: 0;
+    }
+
+    dialog::after {
+      right: 26px;
+      bottom: 26px;
+      border-top: 0;
+      border-left: 0;
+    }
+
+    .modal-image {
+      display: block;
+      max-width: 100%;
+      max-height: calc(94vh - 80px);
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      object-fit: contain;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-alt);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Animation */
+
+    @keyframes scan-sweep {
+      from { left: -40%; }
+      to { left: 100%; }
+    }
+
+    @keyframes rec-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .25; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px;
       }
 
       h1 {
-        font-family: "Space Grotesk", sans-serif;
-        font-weight: 700;
-        font-size: 2.1rem;
-        letter-spacing: 0.08em;
-        color: var(--ink);
-        margin-bottom: 12px;
+        font-size: 1.5rem;
       }
 
-      h1::before {
-        content: "// ";
-        color: var(--green);
-      }
-
-      header p {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.85rem;
-        letter-spacing: 0.05em;
-        color: var(--ink-dim);
-        text-transform: uppercase;
-      }
-
-      header p::before {
-        content: "";
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--amber);
-        box-shadow: 0 0 6px var(--amber);
-        animation: rec-pulse 1.6s ease-in-out infinite;
-      }
-
-      .folder-section {
-        margin-bottom: 20px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        overflow: hidden;
+      header {
+        padding: 26px 18px 22px;
       }
 
       .folder-title {
-        background: var(--panel-alt);
-        color: var(--ink);
-        padding: 15px 44px 15px 20px;
-        font-family: "Space Grotesk", sans-serif;
-        font-size: 1rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        cursor: pointer;
-        user-select: none;
-        transition:
-          background 0.2s ease,
-          border-left-color 0.2s ease;
-        position: relative;
-        border-left: 3px solid var(--green);
+        padding: 13px 40px 13px 16px;
+        font-size: .9rem;
       }
-
-      .folder-title span {
-        font-family: "JetBrains Mono", monospace;
-        font-weight: 400;
-        color: var(--green);
-      }
-
-      .folder-title:hover {
-        background: #1c2530;
-      }
-
-      .folder-title.collapsed {
-        border-left-color: var(--ink-dim);
-      }
-
-      .folder-title::after {
-        content: "▼";
-        position: absolute;
-        right: 20px;
-        color: var(--cyan);
-        font-size: 0.8em;
-        transition: transform 0.3s ease;
-      }
-
-      .folder-title.collapsed::after {
-        transform: rotate(-90deg);
-      }
-
-      .images-container {
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-        padding: 8px;
-        max-height: 5000px;
-        overflow-y: auto;
-        transition:
-          max-height 0.5s ease-out,
-          opacity 0.3s ease;
-        scrollbar-width: thin;
-        scrollbar-color: var(--line) transparent;
-      }
-
-      .images-container::-webkit-scrollbar {
-        width: 8px;
-      }
-
-      .images-container::-webkit-scrollbar-thumb {
-        background: var(--line);
-        border-radius: 4px;
-      }
-
-      .images-container.collapsed {
-        max-height: 0;
-        padding-top: 0;
-        padding-bottom: 0;
-        opacity: 0;
-        overflow: hidden;
-      }
-
-      .image-item {
-        display: flex;
-        align-items: center;
-        gap: 15px;
-        background: transparent;
-        padding: 8px 12px;
-        border-radius: 4px;
-        transition: background 0.2s ease;
-        cursor: pointer;
-      }
-
-      .image-item:hover,
-      .image-item:focus-visible {
-        background: var(--panel-alt);
-        outline: 1px solid var(--line);
-      }
-
-      .image-wrapper {
-        height: 1.4em;
-        flex-shrink: 0;
-        overflow: hidden;
-        border-radius: 3px;
-        border: 1px solid var(--line);
-      }
-
-      .image-wrapper img {
-        height: 100%;
-        width: auto;
-        object-fit: contain;
-      }
-
-      .image-item:hover .image-wrapper {
-        border-color: var(--green);
-        box-shadow: 0 0 8px rgba(57, 255, 158, 0.35);
-      }
-
-      .image-name {
-        flex: 1;
-        font-size: 0.85rem;
-        color: var(--ink-dim);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .image-item:hover .image-name {
-        color: var(--ink);
-      }
-
-      .modal {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(3, 6, 10, 0.94);
-        z-index: 9999;
-        justify-content: center;
-        align-items: center;
-      }
-
-      .modal.active {
-        display: flex;
-      }
-
-      .modal::before,
-      .modal::after {
-        content: "";
-        position: fixed;
-        width: 26px;
-        height: 26px;
-        border: 2px solid var(--cyan);
-        opacity: 0.8;
-      }
-
-      .modal::before {
-        top: 26px;
-        left: 26px;
-        border-right: none;
-        border-bottom: none;
-      }
-
-      .modal::after {
-        bottom: 26px;
-        right: 26px;
-        border-left: none;
-        border-top: none;
-      }
-
-      .modal img {
-        max-width: 90%;
-        max-height: 90%;
-        object-fit: contain;
-        border: 1px solid var(--line);
-      }
-
-      .loading {
-        text-align: center;
-        padding: 40px;
-        color: var(--ink-dim);
-        font-size: 0.9rem;
-        letter-spacing: 0.05em;
-      }
-
-      .loading::after {
-        content: "_";
-        animation: rec-pulse 1s steps(2) infinite;
-      }
-
-      :focus-visible {
-        outline: 2px solid var(--cyan);
-        outline-offset: 2px;
-      }
-
-      @keyframes scan-sweep {
-        0% {
-          left: -40%;
-        }
-        100% {
-          left: 100%;
-        }
-      }
-
-      @keyframes rec-pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.25;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-      }
-
-      @media (max-width: 600px) {
-        h1 {
-          font-size: 1.5rem;
-        }
-        header {
-          padding: 26px 18px 22px;
-        }
-        .folder-title {
-          padding: 13px 40px 13px 16px;
-          font-size: 0.9rem;
-        }
-      }
-</style>
+    }
+  </style>
 </head>
+
 <body>
-<div class="container">
-<header>
-<h1>SSTV GALLERY</h1>
-<p>Received by BG7XTQ</p>
-</header>
-<noscript>
-<div class="loading">此页面需要启用 JavaScript 才能显示图片</div>
-</noscript>
-<main id="folders-container">
-<div class="loading">正在加载图片...</div>
-</main>
-<div id="image-modal" class="modal" role="dialog" aria-modal="true" aria-label="大图预览"><img id="modal-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="大图预览"></div>
-</div>
-<script>
-      function escapeHtml(str) {
-        const div = document.createElement("div");
-        div.textContent = String(str ?? "");
-        return div.innerHTML;
+
+  <div class="container">
+
+    <header>
+      <h1>SSTV GALLERY</h1>
+      <p>Received by BG7XTQ</p>
+    </header>
+
+    <noscript>
+      <p class="loading">
+        此页面需要启用 JavaScript 才能显示图片。
+      </p>
+    </noscript>
+
+    <main id="folders-container" aria-live="polite">
+      <p class="loading">正在加载图片...</p>
+    </main>
+
+  </div>
+
+  <!-- Image preview dialog -->
+
+  <dialog id="image-modal" aria-label="SSTV 图片预览">
+    <button
+      class="modal-close"
+      id="close-modal"
+      type="button"
+    >
+      关闭 ✕
+    </button>
+
+    <img
+      class="modal-image"
+      id="modal-image"
+      alt=""
+    >
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const galleryContainer =
+      document.getElementById("folders-container");
+
+    const imageModal =
+      document.getElementById("image-modal");
+
+    const modalImage =
+      document.getElementById("modal-image");
+
+    const closeModalButton =
+      document.getElementById("close-modal");
+
+
+    // Create an image list item.
+
+    function createImageItem(image) {
+      if (
+        !image ||
+        typeof image.name !== "string" ||
+        typeof image.url !== "string"
+      ) {
+        return null;
       }
 
-      async function loadGallery() {
-        try {
-          const response = await fetch("data/gallery-data.json");
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+      let imageUrl;
+
+      try {
+        imageUrl = new URL(image.url, document.baseURI);
+      } catch {
+        return null;
+      }
+
+      // Only allow images hosted on this website.
+
+      if (
+        imageUrl.origin !== location.origin ||
+        !["http:", "https:"].includes(imageUrl.protocol)
+      ) {
+        return null;
+      }
+
+      const button = document.createElement("button");
+      button.className = "image-item";
+      button.type = "button";
+
+      const wrapper = document.createElement("span");
+      wrapper.className = "image-wrapper";
+
+      const thumbnail = document.createElement("img");
+      thumbnail.src = imageUrl.href;
+      thumbnail.alt = "";
+      thumbnail.loading = "lazy";
+      thumbnail.decoding = "async";
+
+      const name = document.createElement("span");
+      name.className = "image-name";
+      name.textContent = image.name;
+
+      wrapper.append(thumbnail);
+      button.append(wrapper, name);
+
+      button.dataset.url = imageUrl.href;
+      button.dataset.name = image.name;
+
+      return button;
+    }
+
+
+    // Display the gallery.
+
+    function displayGallery(data) {
+      if (
+        !data ||
+        typeof data !== "object" ||
+        Array.isArray(data)
+      ) {
+        throw new Error("JSON 数据格式不正确");
+      }
+
+      const fragment = document.createDocumentFragment();
+      let folderCount = 0;
+
+      for (const [folderName, images] of Object.entries(data)) {
+        if (!Array.isArray(images)) {
+          continue;
+        }
+
+        const section = document.createElement("details");
+        section.className = "folder-section";
+
+        const summary = document.createElement("summary");
+        summary.className = "folder-title";
+        summary.append(document.createTextNode(folderName));
+
+        const count = document.createElement("span");
+        count.textContent = `(${images.length})`;
+
+        summary.append(count);
+
+        const imageList = document.createElement("div");
+        imageList.className = "images-container";
+
+        for (const image of images) {
+          const item = createImageItem(image);
+
+          if (item) {
+            imageList.append(item);
           }
-          const data = await response.json();
-          displayGallery(data);
-        } catch (error) {
-          console.error("加载失败:", error);
-          document.getElementById("folders-container").innerHTML =
-            '<div class="loading">加载失败，请检查数据文件</div>';
         }
+
+        section.append(summary, imageList);
+        fragment.append(section);
+
+        folderCount++;
       }
 
-      function displayGallery(data) {
-        const container = document.getElementById("folders-container");
-        container.innerHTML = "";
+      if (folderCount === 0) {
+        galleryContainer.textContent = "没有找到可显示的图片。";
+        return;
+      }
 
-        let folderIndex = 0;
-        for (const [folderName, images] of Object.entries(data)) {
-          folderIndex++;
-          const folderSection = document.createElement("div");
-          folderSection.className = "folder-section";
+      galleryContainer.replaceChildren(fragment);
+    }
 
-          const imageCount = images.length;
-          const panelId = `folder-panel-${folderIndex}`;
-          const safeFolderName = escapeHtml(folderName);
 
-          folderSection.innerHTML = `
-                    <div class="folder-title collapsed"
-                         role="button"
-                         tabindex="0"
-                         aria-expanded="false"
-                         aria-controls="${panelId}">
-                        ${safeFolderName} <span style="font-size: 0.85em; opacity: 0.8; margin-left: 10px;">(${imageCount})</span>
-                    </div>
-                    <div id="${panelId}" class="images-container collapsed">
-                        ${images
-                          .map((image) => {
-                            const safeUrl = escapeHtml(image.url);
-                            const safeName = escapeHtml(image.name);
-                            return `
-                            <div class="image-item" role="button" tabindex="0" data-url="${safeUrl}">
-                                <div class="image-wrapper">
-                                    <img src="${safeUrl}" alt="${safeName}" loading="lazy">
-                                </div>
-                                <div class="image-name">${safeName}</div>
-                            </div>
-                        `;
-                          })
-                          .join("")}
-                    </div>
-                `;
+    // Load JSON data.
 
-          container.appendChild(folderSection);
+    async function loadGallery() {
+      try {
+        const response = await fetch("data/gallery-data.json");
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
+
+        const data = await response.json();
+
+        displayGallery(data);
+
+      } catch (error) {
+        console.error("加载画廊失败：", error);
+
+        galleryContainer.className = "loading";
+
+        galleryContainer.textContent =
+          "图片加载失败，请检查 data/gallery-data.json 文件及网络连接。";
+      }
+    }
+
+
+    // Open image preview.
+
+    function showImage(url, name) {
+      modalImage.src = url;
+      modalImage.alt = name;
+
+      imageModal.showModal();
+    }
+
+
+    // Event delegation for image buttons.
+
+    galleryContainer.addEventListener("click", (event) => {
+      const button = event.target.closest(".image-item");
+
+      if (!button) {
+        return;
       }
 
-      function toggleFolder(titleElement) {
-        const imagesContainer = titleElement.nextElementSibling;
-        const willCollapse = !titleElement.classList.contains("collapsed");
-        titleElement.classList.toggle("collapsed");
-        imagesContainer.classList.toggle("collapsed");
-        titleElement.setAttribute("aria-expanded", String(!willCollapse));
+      showImage(
+        button.dataset.url,
+        button.dataset.name
+      );
+    });
+
+
+    // Close button.
+
+    closeModalButton.addEventListener("click", () => {
+      imageModal.close();
+    });
+
+
+    // Click the dialog backdrop to close.
+
+    imageModal.addEventListener("click", (event) => {
+      if (event.target === imageModal) {
+        imageModal.close();
       }
+    });
 
-      function showImage(url) {
-        const modal = document.getElementById("image-modal");
-        const modalImg = document.getElementById("modal-image");
-        modalImg.src = url;
-        modal.classList.add("active");
-      }
 
-      function closeModal() {
-        const modal = document.getElementById("image-modal");
-        modal.classList.remove("active");
-      }
+    // Load gallery on page startup.
 
-      // 事件委托：文件夹标题展开/折叠、图片点击查看大图
-      document
-        .getElementById("folders-container")
-        .addEventListener("click", (e) => {
-          const folderTitle = e.target.closest(".folder-title");
-          if (folderTitle) {
-            toggleFolder(folderTitle);
-            return;
-          }
-          const imageItem = e.target.closest(".image-item");
-          if (imageItem) {
-            showImage(imageItem.dataset.url);
-          }
-        });
+    loadGallery();
 
-      // 键盘支持：Enter / 空格触发文件夹折叠与图片查看
-      document
-        .getElementById("folders-container")
-        .addEventListener("keydown", (e) => {
-          if (e.key !== "Enter" && e.key !== " ") return;
-          const target = e.target.closest(".folder-title, .image-item");
-          if (!target) return;
-          e.preventDefault();
-          target.click();
-        });
+  </script>
 
-      // 点击弹窗背景关闭
-      document.getElementById("image-modal").addEventListener("click", (e) => {
-        if (e.target.id === "image-modal") {
-          closeModal();
-        }
-      });
-
-      // Esc 键关闭弹窗
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closeModal();
-        }
-      });
-
-      // 页面加载时获取数据
-      loadGallery();
-</script>
 </body>
 </html>
+```
