@@ -389,25 +389,25 @@
 
     <noscript>
       <p class="loading">
-        此页面需要启用 JavaScript 才能显示图片。
+        JavaScript is required to display images.
       </p>
     </noscript>
 
     <main id="folders-container" aria-live="polite">
-      <p class="loading">正在加载图片...</p>
+      <p class="loading">Loading images...</p>
     </main>
 
   </div>
 
   <!-- Image preview dialog -->
 
-  <dialog id="image-modal" aria-label="SSTV 图片预览">
+  <dialog id="image-modal" aria-label="SSTV Image Preview">
     <button
       class="modal-close"
       id="close-modal"
       type="button"
     >
-      关闭 ✕
+      Close ✕
     </button>
 
     <img
@@ -496,7 +496,7 @@
         typeof data !== "object" ||
         Array.isArray(data)
       ) {
-        throw new Error("JSON 数据格式不正确");
+        throw new Error("Invalid JSON data format");
       }
 
       const fragment = document.createDocumentFragment();
@@ -537,7 +537,7 @@
       }
 
       if (folderCount === 0) {
-        galleryContainer.textContent = "没有找到可显示的图片。";
+        galleryContainer.textContent = "No images found.";
         return;
       }
 
@@ -560,12 +560,12 @@
         displayGallery(data);
 
       } catch (error) {
-        console.error("加载画廊失败：", error);
+        console.error("Failed to load gallery:", error);
 
         galleryContainer.className = "loading";
 
         galleryContainer.textContent =
-          "图片加载失败，请检查 data/gallery-data.json 文件及网络连接。";
+          "Failed to load images. Please check the data/gallery-data.json file and your network connection.";
       }
     }
 
