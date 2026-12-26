@@ -257,6 +257,12 @@
   ],
   "BG7RZU": [
     {
+      "name": "20261224_230838",
+      "date": "2026-12-24",
+      "url": "images/BG7RZU/20261224_230838.png",
+      "size": 117056
+    },
+    {
       "name": "20261113_223639",
       "date": "2026-11-13",
       "url": "images/BG7RZU/20261113_223639.png",
@@ -343,6 +349,12 @@
   ],
   "GEOSCAN-2": [
     {
+      "name": "GEOSCAN-2_N1_2026-12-26T08-42-44Z",
+      "date": "2026-12-26",
+      "url": "images/GEOSCAN-2/GEOSCAN-2_N1_2026-12-26T08-42-44Z.jpg",
+      "size": 28620
+    },
+    {
       "name": "GEOSCAN-2_N0_2026-12-20T08-41-11Z",
       "date": "2026-12-20",
       "url": "images/GEOSCAN-2/GEOSCAN-2_N0_2026-12-20T08-41-11Z.jpg",
@@ -369,6 +381,12 @@
   ],
   "GEOSCAN-4": [
     {
+      "name": "GEOSCAN-4_N1_2026-12-26T09-10-56Z",
+      "date": "2026-12-26",
+      "url": "images/GEOSCAN-4/GEOSCAN-4_N1_2026-12-26T09-10-56Z.jpg",
+      "size": 10530
+    },
+    {
       "name": "GEOSCAN-4_N1_2026-12-20T08-00-49Z",
       "date": "2026-12-20",
       "url": "images/GEOSCAN-4/GEOSCAN-4_N1_2026-12-20T08-00-49Z.jpg",
@@ -394,6 +412,12 @@
     }
   ],
   "GEOSCAN-5": [
+    {
+      "name": "GEOSCAN-5_N1_2026-12-26T08-35-49Z",
+      "date": "2026-12-26",
+      "url": "images/GEOSCAN-5/GEOSCAN-5_N1_2026-12-26T08-35-49Z.jpg",
+      "size": 22842
+    },
     {
       "name": "GEOSCAN-5_N1_2026-12-20T08-58-19Z",
       "date": "2026-12-20",
@@ -762,6 +786,12 @@
     }
   ],
   "JAMX01": [
+    {
+      "name": "2026-12-24_11.02.59_Robot36_",
+      "date": "2026-12-24",
+      "url": "images/JAMX01/2026-12-24_11.02.59_Robot36_.jpg",
+      "size": 131150
+    },
     {
       "name": "2026-12-22_11.20.31_Robot36_",
       "date": "2026-12-22",
